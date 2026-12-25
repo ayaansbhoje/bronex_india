@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import useSectionEffect from "./useSectionEffect";
+import useSectionEffect, { revealThreshold } from "./useSectionEffect";
 import { applications } from "../../../public/applications.js";
 
 const rotationDelay = 5500;
@@ -13,11 +13,32 @@ function setupSection({ root, on, createObserver, delay, cancelDelay, frame, red
   const applicationChoices = [...applicationsSection.querySelectorAll('[data-application-index]')];
   const navigation = applicationsSection.querySelector('.application-navigation');
   let activeApplicationIndex = -1;
+  let slideAnimations = [];
 
-  function selectApplication(index) {
+  function selectApplication(index, autoplay = false) {
     if (index === activeApplicationIndex) return;
+    const previous = activeApplicationIndex;
     activeApplicationIndex = index;
     applicationTrack.style.setProperty('--application-index', index);
+
+    // Move just the two visible slides, including on wrap and long menu jumps.
+    for (const animation of slideAnimations) animation.cancel();
+    slideAnimations = [];
+    if (previous >= 0 && !reducedMotion.matches) {
+      const direction = autoplay || index > previous ? 1 : -1;
+      const offset = (index - previous) * 100;
+      const timing = { duration: 800, easing: 'cubic-bezier(.65, 0, .25, 1)' };
+      slideAnimations = [
+        applicationStories[previous].animate([
+          { transform: 'translateX(' + offset + '%)' },
+          { transform: 'translateX(' + (offset - direction * 100) + '%)' },
+        ], timing),
+        applicationStories[index].animate([
+          { transform: 'translateX(' + (direction * 100) + '%)' },
+          { transform: 'translateX(0)' },
+        ], timing),
+      ];
+    }
     for (const [order, story] of applicationStories.entries()) {
       story.inert = order !== index;
     }
@@ -45,23 +66,7 @@ function setupSection({ root, on, createObserver, delay, cancelDelay, frame, red
     const next = (activeApplicationIndex + 1) % applicationStories.length;
     applicationStories[next].querySelector('img').loading = 'eager';
     applicationTimer = delay(() => {
-      if (next === 0) applicationTrack.classList.add('is-wrapping');
-      selectApplication(next);
-      if (next === 0) {
-        // Keep the last and first slides adjacent while the track resets.
-        const last = applicationStories.length - 1;
-        const options = { duration: 480, easing: 'cubic-bezier(.25,.65,.35,1)' };
-        applicationTrack.getBoundingClientRect();
-        applicationTrack.classList.remove('is-wrapping');
-        applicationStories[last].animate([
-          { transform: 'translateX(' + last * -100 + '%)' },
-          { transform: 'translateX(' + (last + 1) * -100 + '%)' },
-        ], options);
-        applicationStories[0].animate([
-          { transform: 'translateX(100%)' },
-          { transform: 'translateX(0)' },
-        ], options);
-      }
+      selectApplication(next, true);
       scheduleApplicationRotation();
     }, rotationDelay);
   }
@@ -112,14 +117,17 @@ function setupSection({ root, on, createObserver, delay, cancelDelay, frame, red
 
   if ('IntersectionObserver' in window) {
     createObserver(([entry]) => {
-      applicationOnScreen = entry.intersectionRatio >= .35;
+      applicationOnScreen = entry.intersectionRatio >= revealThreshold;
       scheduleApplicationRotation();
-    }, { threshold: .35 }).observe(applicationStoriesFrame);
+    }, { threshold: revealThreshold }).observe(applicationStoriesFrame);
   }
   on(applicationGrid, 'focusin', scheduleApplicationRotation);
   on(applicationGrid, 'focusout', () => frame(scheduleApplicationRotation));
   on(document, 'visibilitychange', scheduleApplicationRotation);
-  on(reducedMotion, 'change', scheduleApplicationRotation);
+  on(reducedMotion, 'change', () => {
+    if (reducedMotion.matches) slideAnimations.forEach(animation => animation.cancel());
+    scheduleApplicationRotation();
+  });
   scheduleApplicationRotation();
 }
 
@@ -129,13 +137,13 @@ export default function Applications() {
   return (
     <section ref={sectionRef} className="applications" id="applications" aria-labelledby="applications-title">
       <div className="applications-inner">
-        <header className="applications-intro">
+        <header className="applications-intro" data-reveal="stagger">
           <p className="applications-kicker">Applications</p>
           <h2 id="applications-title">Where our pumps <span>go to work</span></h2>
           <p>Explore how pumps and motors move water from borewells to treatment plants, farms and buildings.</p>
         </header>
         <div className="applications-grid" id="application-view">
-          <div className="application-navigation" role="group" aria-label="Choose an application">
+          <div className="application-navigation" data-reveal="fade" role="group" aria-label="Choose an application">
             {applications.map(({ id, title, icon }, index) => (
               <button key={id} className="application-tab" type="button" data-application-index={index}
                 aria-controls={id} aria-current={index === 0 ? "true" : undefined}>
@@ -146,7 +154,7 @@ export default function Applications() {
               </button>
             ))}
           </div>
-          <div className="application-stories">
+          <div className="application-stories" data-reveal="fade">
             <div className="application-track">
               {applications.map(({ id, title, description, image }) => (
                 <article className="application-story" id={id} aria-labelledby={id + "-title"} key={id}>

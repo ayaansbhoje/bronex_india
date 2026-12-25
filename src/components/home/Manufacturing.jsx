@@ -64,12 +64,12 @@ export default function Manufacturing() {
   return (
     <section ref={sectionRef} className="manufacturing" id="manufacturing" aria-labelledby="manufacturing-title">
       <div className="manufacturing-inner">
-        <header className="manufacturing-intro" data-reveal="">
+        <header className="manufacturing-intro" data-reveal="stagger">
           <p className="manufacturing-eyebrow">Manufacturing &amp; Quality</p>
           <h2 id="manufacturing-title">INSIDE OUR PUMP FACILITY AND FOUNDRY</h2>
           <p>See how a borewell pump goes from assembly to testing, and how a cast component takes shape and is inspected before it leaves the foundry.</p>
         </header>
-        <div className="process-layout" data-reveal="">
+        <div className="process-layout" data-reveal="stagger">
           <figure className="process-visual">
             <div className="process-images">
               <Image className="process-image is-current" data-process-image="assembly" src="/assets/process-assembly.webp" alt="Technician assembling a stainless steel borewell pump on a workbench." decoding="async" width={1200} height={800} unoptimized />

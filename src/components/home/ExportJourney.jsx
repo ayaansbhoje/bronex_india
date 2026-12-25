@@ -159,8 +159,8 @@ export default function ExportJourney() {
         pinMarket(null);
       }
     }}>
-      <div className={styles.shell}>
-        <header className={styles.heading}>
+      <div className={styles.shell} data-reveal-section="">
+        <header className={styles.heading} data-reveal="stagger">
           <h2 id="export-title">From Gujarat to the World</h2>
           <p>Follow the routes from our pump factory near Ahmedabad.</p>
         </header>
@@ -177,7 +177,7 @@ export default function ExportJourney() {
           <button className={styles.replay} type="button" onClick={jumpToView}>
             <span aria-hidden="true">{world ? "↻" : "↓"}</span> {world ? "Replay" : "View world map"}
           </button>
-          <div className={styles.canvas}>
+          <div className={styles.canvas} data-reveal-background="">
             <svg className={styles.map} viewBox="0 0 1000 500" aria-hidden="true">
               <g className={styles.camera}>
                 <image className={styles.terrain} href={terrainUrl} y={-6 * mapHeight / latitudeSpan}

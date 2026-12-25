@@ -1,4 +1,6 @@
-export default function startBackgroundVideo({ root: section, on, createObserver, reducedMotion, onCleanup }) {
+import { revealThreshold } from "./useSectionEffect";
+
+export default function startBackgroundVideo({ root: section, on, createObserver, reducedMotion, onCleanup }, threshold = revealThreshold) {
   const video = section.querySelector('[data-background-video]');
   const control = section.querySelector('[data-video-control]');
   const foreground = section.querySelector('[data-foreground-video]');
@@ -49,9 +51,9 @@ export default function startBackgroundVideo({ root: section, on, createObserver
   on(reducedMotion, 'change', syncPlayback);
   if ('IntersectionObserver' in window) {
     createObserver(([entry]) => {
-      onScreen = entry.intersectionRatio >= .18;
+      onScreen = entry.intersectionRatio >= threshold;
       syncPlayback();
-    }, { threshold: .18 }).observe(section);
+    }, { threshold }).observe(section);
   }
   syncPlayback();
   onCleanup(() => video.pause());

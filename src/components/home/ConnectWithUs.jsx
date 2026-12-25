@@ -1,7 +1,7 @@
 export default function ConnectWithUs() {
   return (
     <section className="enquiry-section" id="connect-with-us" aria-labelledby="connect-title">
-      <div className="enquiry-panel" data-reveal="">
+      <div className="enquiry-panel" data-reveal="stagger">
         <div>
           <p className="enquiry-kicker">Connect with Us</p>
           <h2 id="connect-title">Tell us how we can help.</h2>

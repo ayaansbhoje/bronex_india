@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import useSectionEffect from "./useSectionEffect";
+import useSectionEffect, { revealThreshold } from "./useSectionEffect";
 
 function setupSection({ root, on, createObserver, onCleanup }) {
   const credentials = root;
@@ -13,7 +13,7 @@ function setupSection({ root, on, createObserver, onCleanup }) {
   credentialsTrack.append(credentialsCopy);
   onCleanup(() => credentialsCopy.remove());
   credentials.dataset.paused = 'false';
-  credentials.dataset.visible = 'true';
+  credentials.dataset.visible = String(!('IntersectionObserver' in window));
   credentials.classList.add('is-animated');
 
   on(credentialsToggle, 'click', () => {
@@ -28,8 +28,8 @@ function setupSection({ root, on, createObserver, onCleanup }) {
 
   if ('IntersectionObserver' in window) {
     const credentialsObserver = createObserver(([entry]) => {
-      credentials.dataset.visible = String(entry.isIntersecting);
-    });
+      credentials.dataset.visible = String(entry.intersectionRatio >= revealThreshold);
+    }, { threshold: revealThreshold });
     credentialsObserver.observe(credentials);
   }
 }
@@ -39,8 +39,8 @@ export default function Certifications() {
 
   return (
     <section ref={sectionRef} className="credentials" id="certifications" aria-labelledby="certifications-title">
-      <h2 id="certifications-title">CERTIFICATIONS &amp; CONFORMITY</h2>
-      <div className="credentials-window">
+      <h2 id="certifications-title" data-reveal="fade">CERTIFICATIONS &amp; CONFORMITY</h2>
+      <div className="credentials-window" data-reveal="fade">
         <div className="credentials-track" id="certification-track">
           <ul className="credentials-list" role="list">
             <li className="credential">

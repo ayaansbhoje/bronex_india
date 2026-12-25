@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import useSectionEffect from "./useSectionEffect";
+import useSectionEffect, { backgroundRevealThreshold } from "./useSectionEffect";
 import startBackgroundVideo from "./startBackgroundVideo";
 import CompanyVideo from "./CompanyVideo";
 import styles from "./CompanyIntro.module.css";
@@ -18,7 +18,7 @@ function openCompanyDialog({ root, on }) {
 }
 
 function setupSection(context) {
-  startBackgroundVideo(context);
+  startBackgroundVideo(context, backgroundRevealThreshold);
   openCompanyDialog(context);
 }
 
@@ -29,14 +29,14 @@ export default function CompanyIntro({ sectionId = "who-we-are", videoConcept = 
 
   return (
     <section ref={sectionRef} className={videoConcept ? "about " + styles.videoConcept : "about"} id={sectionId} aria-labelledby={titleId}>
-      <div className="about-media" aria-hidden="true">
+      <div className="about-media" data-reveal-background="" aria-hidden="true">
         <Image className="about-background-frame about-poster" src="/assets/company-poster.webp" alt="" loading="eager" width={1440} height={810} unoptimized />
         <video className="about-background-frame about-video" data-background-video="" muted loop playsInline preload="none">
           <source src="/assets/company-video.mp4" type="video/mp4" />
         </video>
       </div>
       <div className="about-layout">
-        <div className="about-copy" data-reveal="">
+        <div className="about-copy" data-reveal="stagger">
           <h2 id={titleId}>WHO WE ARE</h2>
           <h3>A PUMP MANUFACTURER WITH A FOUNDRY</h3>
           <p>Bronex manufactures submersible pumps and motors for agricultural irrigation, groundwater extraction, and water supply. Our investment casting foundry produces valve components, fittings, and other engineering parts. The two operations serve different needs, from moving water out of a borewell to supplying a component that has to fit into a larger assembly.</p>

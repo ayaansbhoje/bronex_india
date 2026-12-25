@@ -165,9 +165,9 @@ export default function PumpExplorer() {
   const ref = useSectionEffect(setup);
   return (
     <section id="inside-the-pump" className={styles.explorer} ref={ref} aria-labelledby="pump-title">
-      <div className={styles.stage}>
+      <div className={styles.stage} data-reveal-section="">
         <div className={styles.blueprint} aria-hidden="true" />
-        <div className={styles.copy}>
+        <div className={styles.copy} data-reveal="stagger">
           <h2 id="pump-title">Inside a Bronex<br />borewell pump</h2>
           <p>
             <span>We build stainless steel pumps for 4″, 6″ and 8″ borewells, with 50 Hz and 60 Hz options.</span>

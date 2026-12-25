@@ -76,12 +76,12 @@ export default function Products() {
   const sectionRef = useSectionEffect(setupSection);
 
   return (
-    <section ref={sectionRef} className="products" id="products" data-reveal="" aria-labelledby="products-title">
-      <div className="product-intro">
+    <section ref={sectionRef} className="products" id="products" aria-labelledby="products-title">
+      <div className="product-intro" data-reveal="stagger">
         <h2 id="products-title">PUMPS FOR THE BOREWELL.<br /> COMPONENTS FOR INDUSTRY.</h2>
         <p>Find a pump by borewell diameter, explore motor options for your installation, or browse cast components for your assembly.</p>
       </div>
-      <div className="product-grid">
+      <div className="product-grid" data-reveal="cards">
         <div className="product-choice">
           <button className="product-control" type="button" aria-expanded="false" aria-controls="bronex-art-borewell">
             <strong>Stainless Steel Borewell Pumps</strong>

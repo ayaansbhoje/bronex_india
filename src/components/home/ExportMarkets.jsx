@@ -2,7 +2,7 @@
 
 import ExportJourney from "./ExportJourney";
 import styles from "./ExportJourney.module.css";
-import useSectionEffect from "./useSectionEffect";
+import useSectionEffect, { revealThreshold } from "./useSectionEffect";
 
 function setupSection({ root, createObserver, frame, reducedMotion, onCleanup }) {
   const marketNumberFormat = new Intl.NumberFormat("en");
@@ -68,14 +68,14 @@ function setupSection({ root, createObserver, frame, reducedMotion, onCleanup })
     onCleanup(() => marketsSection.classList.remove('markets-motion'));
     const marketsEntrance = createObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (entry.intersectionRatio < revealThreshold) continue;
         entry.target.classList.add('has-entered');
         if (entry.target === marketStats) {
           marketStats.querySelectorAll('.stat-number').forEach((number, index) => rollStat(number, index * 90));
         }
         marketsEntrance.unobserve(entry.target);
       }
-    }, { threshold: .2 });
+    }, { threshold: revealThreshold });
     marketsEntrance.observe(marketStats);
   }
 }
@@ -88,8 +88,8 @@ export default function ExportMarkets() {
       <div className={`markets ${styles.pinned}`}>
         <ExportJourney />
         <div className="markets-inner">
-          <div className="market-stats" aria-labelledby="market-stats-title">
-            <header className="market-stats-heading">
+          <div className="market-stats" data-reveal-section="" aria-labelledby="market-stats-title">
+            <header className="market-stats-heading" data-reveal="stagger">
               <h2 id="market-stats-title">OUR NUMBERS THROUGH THE YEARS</h2>
               <p>From our first pump to the markets we serve today, precision and quality have shaped our growth.</p>
             </header>

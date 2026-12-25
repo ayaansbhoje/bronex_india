@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
+export const backgroundRevealThreshold = 0.2;
+export const revealThreshold = 0.3;
+
 export default function useSectionEffect(setup) {
   const sectionRef = useRef(null);
 
