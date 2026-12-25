@@ -1,6 +1,7 @@
 import HomeContent from "@/components/home/HomeContent";
 import HomeHero from "@/components/home/HomeHero";
 import CompanyIntro from "@/components/home/CompanyIntro";
+import PumpExplorer from "@/components/home/PumpExplorer";
 import Products from "@/components/home/Products";
 import Applications from "@/components/home/Applications";
 import ExportMarkets from "@/components/home/ExportMarkets";
@@ -13,6 +14,7 @@ export default function HomeView() {
     <HomeContent>
       <HomeHero />
       <CompanyIntro />
+      <PumpExplorer />
       <Products />
       <Applications />
       <ExportMarkets />

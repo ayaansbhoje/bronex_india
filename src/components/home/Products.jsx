@@ -85,7 +85,7 @@ export default function Products() {
         <div className="product-choice">
           <button className="product-control" type="button" aria-expanded="false" aria-controls="bronex-art-borewell">
             <strong>Stainless Steel Borewell Pumps</strong>
-            <span>Submersible pumps for 4″, 6″, and 8″ borewells, with 50 Hz and 60 Hz options across the range.</span>
+            <span>Select a 50 Hz or 60 Hz submersible pump by borewell diameter, flow rate and pumping head.</span>
           </button>
           <figure className="product-visual" id="bronex-art-borewell" aria-hidden="true">
             <div className="product-visual-inner">
@@ -102,18 +102,6 @@ export default function Products() {
           <figure className="product-visual" id="bronex-art-motor" aria-hidden="true">
             <div className="product-visual-inner">
               <Image src="/assets/water-filled-motor.webp" alt="A sealed submersible motor with a flange and drive shaft" width={960} height={960} unoptimized />
-              <figcaption>Illustrative product rendering</figcaption>
-            </div>
-          </figure>
-        </div>
-        <div className="product-choice">
-          <button className="product-control" type="button" aria-expanded="false" aria-controls="bronex-art-castpumps">
-            <strong>Cast Iron &amp; Cast Stainless Steel Submersible Pumps</strong>
-            <span>A cast-construction pump range for groundwater and water-supply projects, with material selection based on the installation and operating conditions.</span>
-          </button>
-          <figure className="product-visual" id="bronex-art-castpumps" aria-hidden="true">
-            <div className="product-visual-inner">
-              <Image src="/assets/cast-construction-pumps.webp" alt="Cast-construction submersible pump ends in grey and silver" width={960} height={960} unoptimized />
               <figcaption>Illustrative product rendering</figcaption>
             </div>
           </figure>

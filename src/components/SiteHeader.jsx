@@ -3,8 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import useSectionEffect from "./home/useSectionEffect";
+import { setupNavigation } from "../../public/navigation.js";
 
-function setupSection({ root, on }) {
+function setupSection({ root, on, onCleanup }) {
+  onCleanup(setupNavigation(root));
   const navbar = root;
   const menu = navbar.querySelector('.mobile-menu');
 
@@ -43,6 +45,7 @@ export default function SiteHeader() {
         <Link className="nav-link" href="/#applications">Applications</Link>
         <a className="nav-link" href="/previews/about.html">About Us</a>
         <a className="nav-link" href="/previews/investment-castings.html">Casting</a>
+        <a className="nav-link nav-catalogue" href="/previews/request-a-quote.html?catalogue=1#enquiry-title">Catalogue</a>
       </nav>
       <a className="button button-outline nav-cta" href="/previews/request-a-quote.html">Get in Touch</a>
     </header>

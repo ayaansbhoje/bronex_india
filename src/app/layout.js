@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
+import "../../public/bronex-theme.css";
 
 export const metadata = {
   title: "Bronex | Submersible Pumps, Motors & Investment Castings",

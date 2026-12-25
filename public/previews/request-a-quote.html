@@ -290,6 +290,7 @@
     }
 
   </style>
+<link rel="stylesheet" href="/bronex-theme.css">
 </head>
 <body id="quote-top">
   <header class="navbar">
@@ -300,6 +301,7 @@
       <a class="nav-link" href="/#applications">Applications</a>
       <a class="nav-link" href="/previews/about.html">About Us</a>
       <a class="nav-link" href="/previews/investment-castings.html">Casting</a>
+      <a class="nav-link nav-catalogue" href="/previews/request-a-quote.html?catalogue=1#enquiry-title">Catalogue</a>
     </nav>
     <a class="button button-outline nav-cta" href="#enquiry-title">Get in Touch</a>
   </header>
@@ -484,6 +486,10 @@
       draftLink.focus();
     });
     form.addEventListener('input', () => { draft.hidden = true; });
+  </script>
+  <script type="module">
+    import { setupNavigation } from "/navigation.js";
+    setupNavigation(document.querySelector(".navbar"));
   </script>
 </body>
 </html>
