@@ -103,16 +103,6 @@ function setupSection({ root, on, createObserver, delay, cancelDelay, frame, red
 
   selectFromLocation();
   on(window, "popstate", selectFromLocation);
-  on(document, "click", event => {
-    const link = event.target.closest("a[data-application-link]");
-    if (!link || event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (link.href !== window.location.href) window.history.pushState(null, "", link.href);
-    selectFromLocation();
-    applicationGrid.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
-    applicationChoices[activeApplicationIndex].focus({ preventScroll: true });
-  });
   applicationsSection.classList.add('application-enhanced');
 
   if ('IntersectionObserver' in window) {
@@ -169,6 +159,7 @@ export default function Applications() {
             </div>
           </div>
         </div>
+        <a className="all-applications-link" data-reveal="fade" href="/applications">Explore all applications <span aria-hidden="true">→</span></a>
       </div>
     </section>
   );

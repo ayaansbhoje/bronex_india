@@ -40,7 +40,11 @@ function prefillEnquiry() {
   const range = ranges.find(({ key }) => key === params.get("range"));
   const size = params.get("size");
   const hz = Number(params.get("hz"));
-  if (params.get("catalogue") === "1") {
+  const application = applications.find(({ id }) => id === params.get("application"));
+  if (application) {
+    form.elements.interest.value = "Submersible pumps";
+    form.elements.requirements.value = `Please help me select a pump for ${application.title}.\n`;
+  } else if (params.get("catalogue") === "1") {
     form.elements.interest.value = "General enquiry";
     form.elements.requirements.value = "Please send me the latest Bronex product catalogue.";
   } else if (range && Object.hasOwn(range.sizes, size) && frequencies.includes(hz)) {
@@ -74,9 +78,9 @@ const productMenu = `
   </div>`;
 
 const applicationMenu = `
-  <p class="bn-label">Applications</p>
+  <a class="bn-label" href="/applications">All applications →</a>
   ${applications.map(({ id, title }, index) =>
-    `<a class="bn-row" data-application-link href="/?application=${id.replace("application-", "")}#application-view">
+    `<a class="bn-row" href="/applications#${id}">
       <span class="bn-number">0${index + 1}</span>${title}
     </a>`).join("")}`;
 
@@ -163,7 +167,7 @@ export function setupNavigation(header) {
   }
 
   for (const [name, content] of Object.entries({ products: productMenu, applications: applicationMenu, about: aboutMenu })) {
-    const link = nav.querySelector(`a[href="${name === "about" ? "/about" : "/#" + name}"]`);
+    const link = nav.querySelector(`a[href="${name === "products" ? "/#products" : "/" + name}"]`);
     const panel = document.createElement("div");
     panel.id = "bn-" + name;
     panel.className = "bn-panel";

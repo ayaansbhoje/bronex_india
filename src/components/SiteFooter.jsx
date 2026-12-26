@@ -16,6 +16,7 @@ export default function SiteFooter() {
             <ul className="footer-list">
               <li><Link href="/#home">Home</Link></li>
               <li><Link href="/#products">Solutions</Link></li>
+              <li><Link href="/applications">Applications</Link></li>
               <li><a href="/previews/investment-castings.html">Investment Castings</a></li>
               <li><Link href="/about">About Us</Link></li>
               <li><a href="/previews/request-a-quote.html">Request a Quote</a></li>

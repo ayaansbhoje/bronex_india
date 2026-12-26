@@ -42,7 +42,7 @@ export default function SiteHeader() {
       <button className="mobile-menu" type="button" aria-controls="nav-links" aria-expanded="false">Menu</button>
       <nav className="nav-links" id="nav-links" aria-label="Main navigation">
         <Link className="nav-link" href="/#products">Products</Link>
-        <Link className="nav-link" href="/#applications">Applications</Link>
+        <Link className="nav-link" href="/applications">Applications</Link>
         <Link className="nav-link" href="/about">About Us</Link>
         <a className="nav-link" href="/previews/investment-castings.html">Casting</a>
         <a className="nav-link nav-catalogue" href="/previews/request-a-quote.html?catalogue=1#enquiry-title">Catalogue</a>
