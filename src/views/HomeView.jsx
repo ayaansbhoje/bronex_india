@@ -1,4 +1,4 @@
-import HomeContent from "@/components/home/HomeContent";
+import PageContent from "@/components/shared/PageContent";
 import HomeHero from "@/components/home/HomeHero";
 import CompanyIntro from "@/components/home/CompanyIntro";
 import PumpExplorer from "@/components/home/PumpExplorer";
@@ -11,7 +11,7 @@ import ConnectWithUs from "@/components/home/ConnectWithUs";
 
 export default function HomeView() {
   return (
-    <HomeContent>
+    <PageContent>
       <HomeHero />
       <CompanyIntro />
       <PumpExplorer />
@@ -21,6 +21,6 @@ export default function HomeView() {
       <Certifications />
       <Manufacturing />
       <ConnectWithUs />
-    </HomeContent>
+    </PageContent>
   );
 }

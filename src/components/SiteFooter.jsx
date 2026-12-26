@@ -17,7 +17,7 @@ export default function SiteFooter() {
               <li><Link href="/#home">Home</Link></li>
               <li><Link href="/#products">Solutions</Link></li>
               <li><a href="/previews/investment-castings.html">Investment Castings</a></li>
-              <li><a href="/previews/about.html">About Us</a></li>
+              <li><Link href="/about">About Us</Link></li>
               <li><a href="/previews/request-a-quote.html">Request a Quote</a></li>
             </ul>
           </nav>
@@ -41,7 +41,7 @@ export default function SiteFooter() {
         </div>
         <div className="footer-bottom">
           <p>&copy; 2026 Bronex. All rights reserved.</p>
-          <Link href="/#home">Back to top</Link>
+          <a href="#main-content">Back to top</a>
         </div>
       </div>
     </footer>

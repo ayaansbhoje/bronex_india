@@ -836,7 +836,7 @@
         --rise-distance: clamp(16px, 2vw, 30px);
       }
       .hero { background: var(--ink); }
-      .hero-media { animation: hero-settle 1.55s var(--home-ease) backwards; }
+      .hero-media, [data-hero-media] { animation: hero-settle 1.55s var(--home-ease) backwards; }
       .hero-video, .about-video { transition: opacity .55s ease; }
 
       [data-reveal-background] { transition: opacity 1.2s cubic-bezier(.22, .61, .36, 1) .16s; }
@@ -849,7 +849,7 @@
       [data-reveal="fade"].is-entering {
         animation: home-fade 1.15s ease-out backwards;
       }
-      .hero-copy:not(.awaiting-reveal) > *,
+      [data-reveal="hero"]:not(.awaiting-reveal) > *,
       [data-reveal="stagger"].is-entering > *,
       [data-reveal="cards"].is-entering .product-control {
         animation: home-rise 1.15s var(--home-ease) var(--enter-delay, 0s) backwards;
@@ -863,7 +863,7 @@
       .hero-copy > .hero-tagline { --enter-delay: .12s; }
       .hero-copy > h1 { --enter-delay: .24s; }
       .hero-copy > .button-primary { --enter-delay: .46s; }
-      [data-reveal].is-entering:focus-within, [data-reveal].is-entering :focus-visible, .hero-copy:not(.awaiting-reveal) :focus-visible {
+      [data-reveal].is-entering:focus-within, [data-reveal].is-entering :focus-visible, [data-reveal="hero"]:not(.awaiting-reveal) :focus-visible {
         animation: none;
       }
 

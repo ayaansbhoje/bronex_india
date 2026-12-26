@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import useSectionEffect, { revealThreshold } from "./useSectionEffect";
+import useSectionEffect, { revealThreshold } from "@/components/shared/useSectionEffect";
 
 function setupSection({ root, on, createObserver, onCleanup }) {
   const credentials = root;

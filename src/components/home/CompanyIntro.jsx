@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import useSectionEffect, { backgroundRevealThreshold } from "./useSectionEffect";
-import startBackgroundVideo from "./startBackgroundVideo";
+import useSectionEffect, { backgroundRevealThreshold } from "@/components/shared/useSectionEffect";
+import startBackgroundVideo from "@/components/shared/startBackgroundVideo";
 import CompanyVideo from "./CompanyVideo";
 import styles from "./CompanyIntro.module.css";
 

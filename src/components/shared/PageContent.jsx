@@ -68,7 +68,7 @@ function setupReveals({ root, createObserver, reducedMotion, on, onCleanup }) {
   syncMotion();
 }
 
-export default function HomeContent({ children }) {
+export default function PageContent({ children, className = "block" }) {
   const sectionRef = useSectionEffect(setupReveals);
-  return <main id="main-content" className="block" ref={sectionRef}>{children}</main>;
+  return <main id="main-content" className={className} ref={sectionRef}>{children}</main>;
 }

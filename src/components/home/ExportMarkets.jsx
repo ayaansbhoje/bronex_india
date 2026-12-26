@@ -2,7 +2,7 @@
 
 import ExportJourney from "./ExportJourney";
 import styles from "./ExportJourney.module.css";
-import useSectionEffect, { revealThreshold } from "./useSectionEffect";
+import useSectionEffect, { revealThreshold } from "@/components/shared/useSectionEffect";
 
 function setupSection({ root, createObserver, frame, reducedMotion, onCleanup }) {
   const marketNumberFormat = new Intl.NumberFormat("en");

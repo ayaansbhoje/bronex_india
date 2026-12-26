@@ -1,6 +1,6 @@
 "use client";
 
-import useSectionEffect from "./useSectionEffect";
+import useSectionEffect from "@/components/shared/useSectionEffect";
 import PumpBlueprint from "./PumpBlueprint";
 import styles from "./PumpExplorer.module.css";
 

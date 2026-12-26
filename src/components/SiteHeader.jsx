@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import useSectionEffect from "./home/useSectionEffect";
+import useSectionEffect from "./shared/useSectionEffect";
 import { setupNavigation } from "../../public/navigation.js";
 
 function setupSection({ root, on, onCleanup }) {
@@ -43,7 +43,7 @@ export default function SiteHeader() {
       <nav className="nav-links" id="nav-links" aria-label="Main navigation">
         <Link className="nav-link" href="/#products">Products</Link>
         <Link className="nav-link" href="/#applications">Applications</Link>
-        <a className="nav-link" href="/previews/about.html">About Us</a>
+        <Link className="nav-link" href="/about">About Us</Link>
         <a className="nav-link" href="/previews/investment-castings.html">Casting</a>
         <a className="nav-link nav-catalogue" href="/previews/request-a-quote.html?catalogue=1#enquiry-title">Catalogue</a>
       </nav>

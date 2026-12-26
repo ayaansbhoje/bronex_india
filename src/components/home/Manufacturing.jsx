@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import useSectionEffect from "./useSectionEffect";
+import useSectionEffect from "@/components/shared/useSectionEffect";
 
 function setupSection({ root, on }) {
   const manufacturing = root;

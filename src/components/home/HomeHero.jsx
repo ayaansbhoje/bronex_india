@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import useSectionEffect from "./useSectionEffect";
-import startBackgroundVideo from "./startBackgroundVideo";
+import useSectionEffect from "@/components/shared/useSectionEffect";
+import startBackgroundVideo from "@/components/shared/startBackgroundVideo";
 
 export default function HomeHero() {
   const sectionRef = useSectionEffect(startBackgroundVideo);

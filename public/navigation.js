@@ -82,8 +82,9 @@ const applicationMenu = `
 
 const aboutMenu = `
   <p class="bn-label">About Us</p>
-  <a class="bn-row" href="/previews/about.html">Our Company</a>
-  <a class="bn-row" href="/previews/about.html#careers">Careers</a>`;
+  <a class="bn-row" href="/about">Our Company</a>
+  <a class="bn-row" href="/about#in-house-capabilities">R&amp;D and tool room</a>
+  <a class="bn-row" href="/about#careers">Careers</a>`;
 
 function setupProducts(panel, on) {
   const categories = panel.querySelectorAll("[data-range]");
@@ -162,7 +163,7 @@ export function setupNavigation(header) {
   }
 
   for (const [name, content] of Object.entries({ products: productMenu, applications: applicationMenu, about: aboutMenu })) {
-    const link = nav.querySelector(`a[href="${name === "about" ? "/previews/about.html" : "/#" + name}"]`);
+    const link = nav.querySelector(`a[href="${name === "about" ? "/about" : "/#" + name}"]`);
     const panel = document.createElement("div");
     panel.id = "bn-" + name;
     panel.className = "bn-panel";
