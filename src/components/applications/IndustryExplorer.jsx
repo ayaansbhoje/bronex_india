@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { applications } from "../../../public/applications.js";
 import { RotationControl, usePlayback } from "./AutoAdvance";
@@ -166,9 +167,10 @@ export default function IndustryExplorer() {
           <div className="dialog-copy">
             <h3 id="application-detail-title">{item.title}</h3>
             <p className="sector-text">{item.description} {siteDetails[item.id]}</p>
-            <a className="button challenge-action" href={"/previews/request-a-quote.html?application=" + item.id + "#enquiry-title"}>
+            <Link className="button challenge-action" href={"/contact?application=" + item.id + "#enquiry-title"}
+              onNavigate={() => dialog.current.close()}>
               Discuss this application <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </div>
         </div>
       </dialog>

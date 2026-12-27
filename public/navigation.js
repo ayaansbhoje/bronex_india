@@ -33,24 +33,28 @@ function modelList(range, size, hz) {
   return range.sizes[size] + extra;
 }
 
-function prefillEnquiry() {
-  const form = document.getElementById("quote-form");
-  if (!form || form.elements.requirements.value) return;
-  const params = new URLSearchParams(location.search);
+export function getEnquiryDefaults(params) {
+  const application = applications.find(({ id }) => id === params.get("application"));
+  if (application) {
+    return {
+      interest: "Submersible pumps",
+      requirements: `Please help me select a pump for ${application.title}.\n`,
+    };
+  }
+  if (params.get("catalogue") === "1") {
+    return { interest: "General enquiry", requirements: "Please send me the latest Bronex product catalogue." };
+  }
+
   const range = ranges.find(({ key }) => key === params.get("range"));
   const size = params.get("size");
   const hz = Number(params.get("hz"));
-  const application = applications.find(({ id }) => id === params.get("application"));
-  if (application) {
-    form.elements.interest.value = "Submersible pumps";
-    form.elements.requirements.value = `Please help me select a pump for ${application.title}.\n`;
-  } else if (params.get("catalogue") === "1") {
-    form.elements.interest.value = "General enquiry";
-    form.elements.requirements.value = "Please send me the latest Bronex product catalogue.";
-  } else if (range && Object.hasOwn(range.sizes, size) && frequencies.includes(hz)) {
-    form.elements.interest.value = range.interest;
-    form.elements.requirements.value = `Please send me specifications and pricing for ${size}″ ${range.name} (${hz} Hz, ${modelList(range, size, hz)}).`;
+  if (range && Object.hasOwn(range.sizes, size) && frequencies.includes(hz)) {
+    return {
+      interest: range.interest,
+      requirements: `Please send me specifications and pricing for ${size}″ ${range.name} (${hz} Hz, ${modelList(range, size, hz)}).`,
+    };
   }
+  return {};
 }
 
 const productMenu = `
@@ -112,7 +116,7 @@ function setupProducts(panel, on) {
     sizes.innerHTML = `
       <p class="bn-label">Enquire by size · ${hz} Hz</p>
       ${Object.keys(range.sizes).map(size =>
-        `<a class="bn-row" href="/previews/request-a-quote.html?range=${range.key}&amp;hz=${hz}&amp;size=${size}#enquiry-title">
+        `<a class="bn-row" href="/contact?range=${range.key}&amp;hz=${hz}&amp;size=${size}#enquiry-title">
           <span class="bn-number">${size}″</span>${modelList(range, size, hz)}
         </a>`).join("")}`;
   }
@@ -137,9 +141,8 @@ function setupProducts(panel, on) {
   select(0, hz);
 }
 
-// Shared by the Next.js header and the static company, casting and enquiry pages.
+// Shared by the Next.js header and the static investment casting page.
 export function setupNavigation(header) {
-  prefillEnquiry();
   const controller = new AbortController();
   const on = (target, name, handler, capture = false) =>
     target.addEventListener(name, handler, { capture, signal: controller.signal });

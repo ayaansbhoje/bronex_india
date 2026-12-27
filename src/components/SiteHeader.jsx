@@ -45,9 +45,9 @@ export default function SiteHeader() {
         <Link className="nav-link" href="/applications">Applications</Link>
         <Link className="nav-link" href="/about">About Us</Link>
         <a className="nav-link" href="/previews/investment-castings.html">Casting</a>
-        <a className="nav-link nav-catalogue" href="/previews/request-a-quote.html?catalogue=1#enquiry-title">Catalogue</a>
+        <Link className="nav-link nav-catalogue" href="/contact?catalogue=1#enquiry-title">Catalogue</Link>
       </nav>
-      <a className="button button-outline nav-cta" href="/previews/request-a-quote.html">Get in Touch</a>
+      <Link className="button button-outline nav-cta" href="/contact">Get in Touch</Link>
     </header>
   );
 }

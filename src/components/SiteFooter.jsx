@@ -1,6 +1,6 @@
 import Link from "next/link";
-
 import Image from "next/image";
+import { office } from "@/components/shared/office";
 
 export default function SiteFooter() {
   return (
@@ -19,15 +19,15 @@ export default function SiteFooter() {
               <li><Link href="/applications">Applications</Link></li>
               <li><a href="/previews/investment-castings.html">Investment Castings</a></li>
               <li><Link href="/about">About Us</Link></li>
-              <li><a href="/previews/request-a-quote.html">Request a Quote</a></li>
+              <li><Link href="/contact">Request a Quote</Link></li>
             </ul>
           </nav>
           <div>
             <h2 className="footer-heading">Mumbai Office</h2>
             <address className="office-details">
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=E-20%2C+C.S.T.+Road%2C+Behind+Kurla+Bus+Depot%2C+Kurla+West%2C+Mumbai">E-20, C.S.T. Road<br />Behind Kurla Bus Depot<br />Kurla West, Mumbai, Maharashtra</a>
-              <a href="tel:+912226524101">+91 22 2652 4101</a>
-              <a href="mailto:bronexpumps@gmail.com">bronexpumps<wbr />@gmail.com</a>
+              <a href={office.directions}>E-20, C.S.T. Road<br />Behind Kurla Bus Depot<br />Kurla West, Mumbai, Maharashtra</a>
+              <a href={"tel:" + office.phone.replaceAll(" ", "")}>{office.phone}</a>
+              <a href={"mailto:" + office.email}>{office.email}</a>
             </address>
           </div>
           <div className="footer-social-block">

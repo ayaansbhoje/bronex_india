@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function ConnectWithUs({
   title = "Tell us how we can help.",
   description = "Share your pump, motor or investment casting requirements with our team. We’ll help you find the right fit for your application.",
@@ -10,7 +12,7 @@ export default function ConnectWithUs({
           <h2 id="connect-title">{title}</h2>
           <p>{description}</p>
         </div>
-        <a className="enquiry-action" href="/previews/request-a-quote.html">Request a Quote</a>
+        <Link className="enquiry-action" href="/contact">Request a Quote</Link>
       </div>
     </section>
   );

@@ -2,7 +2,10 @@
 const nextConfig = {
   devIndicators: false,
   async redirects() {
-    return [{ source: "/previews/about.html", destination: "/about", permanent: false }];
+    return [
+      { source: "/previews/about.html", destination: "/about", permanent: false },
+      { source: "/previews/request-a-quote.html", destination: "/contact", permanent: false },
+    ];
   },
   cacheComponents: true,
   partialPrefetching: true,
