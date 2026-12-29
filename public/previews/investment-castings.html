@@ -110,41 +110,8 @@
       color: #192e4a;
     }
     .cast-hero .cast-action:hover { background: #fff; }
-    .cast-hero .cast-action:focus-visible, .cast-hero .background-video-control:focus-visible { outline-color: #d8e8ff; }
+    .cast-hero .cast-action:focus-visible { outline-color: #d8e8ff; }
     .cast-breadcrumb { margin-block: clamp(18px, 3vw, 32px) clamp(13px, 2vw, 23px); }
-
-    .background-video-control {
-      position: absolute;
-      z-index: 2;
-      right: clamp(14px, 2.1vw, 32px);
-      bottom: clamp(13px, 2.1vw, 32px);
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 1px solid #ffffffad;
-      border-radius: 50%;
-      background: #09192780;
-      color: #fff;
-      cursor: pointer;
-    }
-    .background-video-control:hover { background: #091927c4; }
-    .background-video-control::before {
-      content: "";
-      width: 0;
-      height: 0;
-      border-block: 6px solid transparent;
-      border-left: 10px solid currentColor;
-      translate: 1px 0;
-    }
-    .background-video-control.is-playing::before {
-      width: 10px;
-      height: 12px;
-      border: 0;
-      border-inline: 3px solid currentColor;
-      translate: 0;
-    }
 
     .cast-section-index {
       border-block: 1px solid var(--casting-line);
@@ -732,7 +699,6 @@
         <p>Lost-wax castings in ferrous and non-ferrous alloys, from the first tooling review to final inspection and dispatch.</p>
         <a class="cast-action" href="#casting-capabilities">Explore our capabilities <span aria-hidden="true">↓</span></a>
       </div>
-      <button class="background-video-control" data-video-control type="button" aria-label="Play background video" hidden></button>
     </section>
     <nav class="cast-shell cast-breadcrumb" aria-label="Breadcrumb">
       <ol role="list">
@@ -893,7 +859,6 @@
           <strong>Surface finish.</strong> N7–N9 (Ra 1.6–6.3 µm). Finishing options include pickling, passivation, electropolishing, blackening, powder coating, shot blasting and glass-bead blasting.
         </div>
       </div>
-      <button class="background-video-control" data-video-control type="button" aria-label="Play background video" hidden></button>
     </section>
 
     <section class="cast-section cast-applications" id="casting-applications" aria-labelledby="cast-applications-title">
@@ -1025,39 +990,23 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     function setupBackgroundVideo(section) {
       const video = section.querySelector('[data-background-video]');
-      const control = section.querySelector('[data-video-control]');
       let onScreen = !('IntersectionObserver' in window);
-      let pausedByVisitor = false;
       let failed = false;
 
-      function syncControl() {
-        control.classList.toggle('is-playing', !video.paused);
-        control.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
-        control.hidden = failed || reducedMotion.matches;
-      }
-
       function syncPlayback() {
-        if (failed || reducedMotion.matches || !onScreen || document.hidden || pausedByVisitor) {
+        if (failed || reducedMotion.matches || !onScreen || document.hidden) {
           video.pause();
         } else {
-          video.play().catch(syncControl);
+          video.play().catch(() => {});
         }
-        syncControl();
       }
 
-      control.addEventListener('click', () => {
-        pausedByVisitor = !video.paused;
-        syncPlayback();
-      });
       video.addEventListener('playing', () => {
         video.classList.add('has-frame');
-        syncControl();
       });
-      video.addEventListener('pause', syncControl);
       video.addEventListener('error', () => {
         failed = true;
         video.classList.remove('has-frame');
-        syncControl();
       }, true);
       document.addEventListener('visibilitychange', syncPlayback);
       reducedMotion.addEventListener('change', syncPlayback);

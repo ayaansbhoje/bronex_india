@@ -1,5 +1,4 @@
 import AboutView from "@/views/AboutView";
-import "./about.css";
 
 export const metadata = {
   title: "About Us | Bronex",

@@ -2,6 +2,26 @@
 
 import useSectionEffect, { backgroundRevealThreshold, revealThreshold } from "./useSectionEffect";
 
+const revealClasses = `
+  motion-safe:[--home-ease:cubic-bezier(.22,.65,.28,1)] motion-safe:[--rise-distance:clamp(16px,2vw,30px)]
+  motion-safe:[&_[data-hero-media]]:animate-[hero-settle_1.55s_var(--home-ease)_backwards]
+  motion-safe:[&_[data-reveal-background]]:[transition:opacity_1.2s_cubic-bezier(.22,.61,.36,1)_.16s]
+  motion-safe:[&_[data-reveal-background].awaiting-background:not(:focus-within)]:opacity-0
+  motion-safe:[&_[data-reveal-background].awaiting-background:not(:focus-within)]:[transition:opacity_.25s_ease-out]
+  motion-safe:[&_[data-reveal].awaiting-reveal:not(:focus-within)]:opacity-0
+  motion-safe:[&_[data-reveal=fade].is-entering]:animate-[home-fade_1.15s_ease-out_backwards]
+  motion-safe:[&_[data-reveal=hero]:not(.awaiting-reveal)>*]:animate-[home-rise_1.15s_var(--home-ease)_var(--enter-delay,0s)_backwards]
+  motion-safe:[&_[data-reveal=stagger].is-entering>*]:animate-[home-rise_1.15s_var(--home-ease)_var(--enter-delay,0s)_backwards]
+  motion-safe:[&_[data-reveal=stagger]>:nth-child(2)]:[--enter-delay:.1s]
+  motion-safe:[&_[data-reveal=cards]>:nth-child(2)]:[--enter-delay:.1s]
+  motion-safe:[&_[data-reveal=stagger]>:nth-child(3)]:[--enter-delay:.2s]
+  motion-safe:[&_[data-reveal=cards]>:nth-child(3)]:[--enter-delay:.2s]
+  motion-safe:[&_[data-reveal=stagger]>:nth-child(4)]:[--enter-delay:.3s]
+  motion-safe:[&_[data-reveal].is-entering:focus-within]:animate-none
+  motion-safe:[&_[data-reveal].is-entering_:focus-visible]:animate-none
+  motion-safe:[&_[data-reveal=hero]:not(.awaiting-reveal)_:focus-visible]:animate-none
+`;
+
 function setupReveals({ root, createObserver, reducedMotion, on, onCleanup }) {
   if (!("IntersectionObserver" in window)) return;
 
@@ -70,5 +90,5 @@ function setupReveals({ root, createObserver, reducedMotion, on, onCleanup }) {
 
 export default function PageContent({ children, className = "block" }) {
   const sectionRef = useSectionEffect(setupReveals);
-  return <main id="main-content" className={className} ref={sectionRef}>{children}</main>;
+  return <main id="main-content" className={`${className} ${revealClasses}`} ref={sectionRef}>{children}</main>;
 }

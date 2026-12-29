@@ -1,5 +1,4 @@
 import ContactView from "@/views/ContactView";
-import "./contact.css";
 
 export const metadata = {
   title: "Contact Us & Request a Quote | Bronex",

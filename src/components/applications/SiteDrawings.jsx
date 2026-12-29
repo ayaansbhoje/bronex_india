@@ -1,3 +1,5 @@
+
+const flowClasses = "motion-safe:[.challenge-drawing.is-entering_&]:animate-[field-flow_3.6s_.55s_ease-out_backwards]";
 // Schematic elevations. Solid outlines show hardware, dashed blue lines show flow.
 const paper = "var(--drawing-paper)";
 const shade = "var(--drawing-shade)";
@@ -54,7 +56,7 @@ function Sprinkler({ x }) {
           {[0, 1, 2, 3, 4].map(i => (
             <path key={i} d={`M18 -13 Q${93 + i * 13} ${-94 - i * 29} ${118 + i * 12} ${75 + i * 6}`}
               strokeWidth={i === 3 ? 1.9 : 1.15} opacity={i === 3 ? 1 : .68}
-              className="flow" strokeDasharray={i % 2 ? "6 5 1 5" : "1 5"} />
+              className={`flow ${flowClasses}`} strokeDasharray={i % 2 ? "6 5 1 5" : "1 5"} />
           ))}
           <path d="M20 -13Q130 -194 174 115" strokeWidth="1.25" opacity=".58" />
         </g>
@@ -77,7 +79,7 @@ export function IrrigationDrawing() {
       <path fill={paper} d="M48 350H526V375H48" />
       <path d="M48 355H522M48 369H522M62 347V378M68 347V378M518 350V375" />
       <Sprinkler x={194} /><Sprinkler x={406} />
-      <path className="flow" d="M36 362H405V234M194 361V234" stroke={water} strokeDasharray="9 7" strokeWidth="2.6" />
+      <path className={`flow ${flowClasses}`} d="M36 362H405V234M194 361V234" stroke={water} strokeDasharray="9 7" strokeWidth="2.6" />
       <path d="M130 357l10 5-10 5M321 357l10 5-10 5M190 272l4-9 4 9M402 272l4-9 4 9" stroke={water} />
       <g strokeWidth="1.25">
         <path d="M194 384v32M406 384v32M194 405H406" />
@@ -104,12 +106,12 @@ export function TankDrawing() {
       <path d="M179 399v-12h41v12m27 0v-12h40v12m26 0v-12h40v12m27 0v-12h41v12" fill={shade} />
       <path d="M45 373H284Q300 373 300 357V196" strokeWidth="20" />
       <path d="M45 373H284Q300 373 300 357V196" strokeWidth="16" stroke={paper} />
-      <path d="M45 373H284Q300 373 300 357V196" strokeWidth="3" stroke={water} strokeDasharray="10 7" className="flow" />
+      <path d="M45 373H284Q300 373 300 357V196" strokeWidth="3" stroke={water} strokeDasharray="10 7" className={`flow ${flowClasses}`} />
       <path d="M295 325l5-10 5 10M121 368l10 5-10 5" stroke={water} />
       <path d="M94 360H104V386H94ZM287 252H313V263H287ZM287 296H313V307H287Z" fill={shade} />
       <path d="M180 86L285 53H315L420 86V183L343 219H257L180 183Z" fill={paper} />
       <path d="M185 119H415V180L341 214H259L185 180Z" fill={shade} stroke="none" />
-      <path d="M186 119H414M187 124H413" stroke={water} strokeDasharray="14 5" className="flow" />
+      <path d="M186 119H414M187 124H413" stroke={water} strokeDasharray="14 5" className={`flow ${flowClasses}`} />
       <path d="M180 86H420M180 92H420M180 181H420M180 175H420M257 212H343M278 55V45H322V55ZM286 45V39H314V45" />
       <path d="M210 86L288 53M244 86L294 53M275 86L298 53M325 86L302 53M356 86L306 53M390 86L312 53" strokeWidth="1.1" />
       {Array.from({ length: 9 }, (_, i) => (
@@ -141,7 +143,7 @@ function PumpLine({ y }) {
     <g transform={`translate(0 ${y})`}>
       <path d="M124 0H202M241 -30V-55Q241 -67 253 -67H393Q410 -67 410 -50V-17Q410 0 427 0H553" strokeWidth="26" />
       <path d="M124 0H202M241 -30V-55Q241 -67 253 -67H393Q410 -67 410 -50V-17Q410 0 427 0H553" stroke={paper} strokeWidth="22" />
-      <path d="M124 0H202M241 -30V-55Q241 -67 253 -67H393Q410 -67 410 -50V-17Q410 0 427 0H558" className="flow" stroke={water} strokeWidth="3" strokeDasharray="9 7" />
+      <path d="M124 0H202M241 -30V-55Q241 -67 253 -67H393Q410 -67 410 -50V-17Q410 0 427 0H558" className={`flow ${flowClasses}`} stroke={water} strokeWidth="3" strokeDasharray="9 7" />
       <path d="M164 -5l10 5-10 5M353 -72l10 5-10 5M535 -5l10 5-10 5" stroke={water} />
       <path d="M187 -19H193V19H187ZM196 -19H202V19H196ZM391 -42H429V-36H391ZM391 -33H429V-27H391Z" fill={shade} />
       <Valve x={488} y={0} />
@@ -177,7 +179,7 @@ export function PlantDrawing() {
     <Sheet>
       <path d="M42 230H106M106 230V139Q106 124 121 124H144M106 230V321Q106 336 121 336H144" strokeWidth="31" />
       <path d="M42 230H106M106 230V139Q106 124 121 124H144M106 230V321Q106 336 121 336H144" strokeWidth="27" stroke={paper} />
-      <path d="M42 230H106M106 230V139Q106 124 121 124H145M106 230V321Q106 336 121 336H145" className="flow" strokeWidth="3" stroke={water} strokeDasharray="9 7" />
+      <path d="M42 230H106M106 230V139Q106 124 121 124H145M106 230V321Q106 336 121 336H145" className={`flow ${flowClasses}`} strokeWidth="3" stroke={water} strokeDasharray="9 7" />
       <path d="M55 210H63V250H55ZM86 156H126V163H86ZM86 297H126V304H86Z" fill={shade} />
       <path d="M101 196l5-10 5 10M101 265l5 10 5-10" stroke={water} />
       <PumpLine y={124} />

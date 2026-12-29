@@ -1,41 +1,14 @@
-"use client";
-
-import Image from "next/image";
-import { useRef, useState } from "react";
-import styles from "./CompanyIntro.module.css";
-
 export default function CompanyVideo() {
-  const player = useRef(null);
-  const [started, setStarted] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  async function playVideo() {
-    const video = player.current;
-    setFailed(false);
-
-    try {
-      await video.play();
-      setStarted(true);
-      video.focus({ preventScroll: true });
-    } catch {
-      setFailed(true);
-    }
-  }
-
   return (
-    <div className={styles.player}>
-      <video ref={player} aria-label="Bronex company video" data-foreground-video
-        tabIndex={started ? 0 : -1} controls={started} playsInline preload="none"
-        poster="/assets/company-poster.webp">
+    <div className="
+      company-player relative self-center overflow-hidden isolate w-full aspect-video
+      [border:1px_solid_#ffffffc9] rounded-[clamp(10px,1.2cqw,17px)] bg-[#101d31] shadow-[0_15px_36px_#172e5733]
+      [&_video]:absolute [&_video]:inset-0 [&_video]:w-full [&_video]:h-full
+    ">
+      <video data-background-video="" aria-label="Bronex company video" muted loop playsInline
+        preload="none" poster="/assets/company-poster.webp">
         <source src="/assets/company-video.mp4" type="video/mp4" />
       </video>
-      {!started && (
-        <button className={styles.play} type="button" onClick={playVideo} aria-label="Play company video">
-          <Image src="/assets/company-poster.webp" alt="" width={1440} height={810} unoptimized />
-          <span className={styles.playLabel}>Play company video</span>
-        </button>
-      )}
-      {failed && <p className={styles.error} role="status">The video couldn’t play. Try again.</p>}
     </div>
   );
 }

@@ -8,7 +8,10 @@ import ConnectWithUs from "@/components/home/ConnectWithUs";
 
 export default function ApplicationsView() {
   return (
-    <PageContent className="sectors-page">
+    <PageContent className="
+      sectors-page [--sector-gutter:clamp(18px,5.15vw,78px)] [--sector-gap:clamp(64px,8vw,126px)]
+      [--sector-ease:cubic-bezier(.22,.65,.22,1)] [background:white]
+    ">
       <ApplicationsHero />
       <SiteChallenges />
       <WhyBronex />

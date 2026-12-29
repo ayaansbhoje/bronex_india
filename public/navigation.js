@@ -75,9 +75,9 @@ const productMenu = `
       ${["Capabilities", "Process", "Materials", "Applications", "Quality"].map(label =>
         `<a class="bn-row" href="${castingPage}#casting-${label.toLowerCase()}">${label}</a>`).join("")}
     </div>
-    <a href="/#products" class="bn-overview">
+    <a href="/products" class="bn-overview">
       <img class="bn-feature" src="/assets/process-assembly.webp" alt="" loading="lazy">
-      View all products <span aria-hidden="true">→</span>
+      Browse motors <span aria-hidden="true">→</span>
     </a>
   </div>`;
 
@@ -113,10 +113,11 @@ function setupProducts(panel, on) {
     sizes.hidden = frequency.hidden = !range;
     if (!range) return;
     choices.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.hz) === hz)));
+    const motors = range.key === "motors";
     sizes.innerHTML = `
-      <p class="bn-label">Enquire by size · ${hz} Hz</p>
+      <p class="bn-label">${motors ? "View motors" : "Enquire by size"} · ${hz} Hz</p>
       ${Object.keys(range.sizes).map(size =>
-        `<a class="bn-row" href="/contact?range=${range.key}&amp;hz=${hz}&amp;size=${size}#enquiry-title">
+        `<a class="bn-row" href="${motors ? `/products/${size}-inch?hz=${hz}` : `/contact?range=${range.key}&amp;hz=${hz}&amp;size=${size}#enquiry-title`}">
           <span class="bn-number">${size}″</span>${modelList(range, size, hz)}
         </a>`).join("")}`;
   }
@@ -170,7 +171,7 @@ export function setupNavigation(header) {
   }
 
   for (const [name, content] of Object.entries({ products: productMenu, applications: applicationMenu, about: aboutMenu })) {
-    const link = nav.querySelector(`a[href="${name === "products" ? "/#products" : "/" + name}"]`);
+    const link = nav.querySelector(name === "products" ? 'a[href="/products"], a[href="/#products"]' : `a[href="/${name}"]`);
     const panel = document.createElement("div");
     panel.id = "bn-" + name;
     panel.className = "bn-panel";

@@ -2,51 +2,23 @@ import { revealThreshold } from "./useSectionEffect";
 
 export default function startBackgroundVideo({ root: section, on, createObserver, reducedMotion, onCleanup }, threshold = revealThreshold) {
   const video = section.querySelector('[data-background-video]');
-  const control = section.querySelector('[data-video-control]');
-  const foreground = section.querySelector('[data-foreground-video]');
   let onScreen = !('IntersectionObserver' in window);
-  let pausedByVisitor = false;
   let failed = false;
 
-  function foregroundIsPlaying() {
-    return foreground && !foreground.paused && !foreground.ended;
-  }
-
-  function syncControl() {
-    control.classList.toggle('is-playing', !video.paused);
-    control.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
-    control.hidden = failed || reducedMotion.matches || foregroundIsPlaying();
-  }
-
   function syncPlayback() {
-    if (failed || reducedMotion.matches || !onScreen || document.hidden || pausedByVisitor || foregroundIsPlaying()) {
+    if (failed || reducedMotion.matches || !onScreen || document.hidden) {
       video.pause();
     } else {
-      video.play().catch(syncControl);
+      // Leave the poster visible if the browser blocks autoplay.
+      video.play().catch(() => {});
     }
-    syncControl();
   }
 
-  on(control, 'click', () => {
-    pausedByVisitor = !video.paused;
-    syncPlayback();
-  });
-  on(video, 'playing', () => {
-    video.classList.add('has-frame');
-    syncControl();
-  });
-  on(video, 'pause', syncControl);
+  on(video, 'playing', () => video.classList.add('has-frame'));
   on(video, 'error', () => {
     failed = true;
     video.classList.remove('has-frame');
-    syncControl();
   }, true);
-  if (foreground) {
-    on(foreground, 'play', syncPlayback);
-    on(foreground, 'pause', syncPlayback);
-    on(foreground, 'ended', syncPlayback);
-    on(foreground, 'error', syncPlayback, true);
-  }
   on(document, 'visibilitychange', syncPlayback);
   on(reducedMotion, 'change', syncPlayback);
   if ('IntersectionObserver' in window) {

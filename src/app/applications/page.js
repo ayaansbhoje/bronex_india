@@ -1,5 +1,4 @@
 import ApplicationsView from "@/views/ApplicationsView";
-import "./applications.css";
 
 export const metadata = {
   title: "Pump Applications | Bronex",
